@@ -5,30 +5,36 @@
 
 | Name | Role(s) |
 |------|---------|
-|      |         |
+|   Nishaanth   |      Project Lead, Modeling, Evaluation, Report Writing   |
 |      |         |
 |      |         |
 
 ## Project Title
 
-*(Replace with your project title)*
+Clinical Claim Verification and Uncertainty Reasoning from Chest X‑ray Images
 
 ## Quick Links
 
 - **Overleaf Project:** *(paste link here after setup)*
-- **Dataset Source:** *(paste link here)*
+- **Dataset Source:** https://stanfordmlgroup.github.io/competitions/chexpert/ (stanfordmlgroup.github.io in Bing)
 
 ## Repository Structure
 
-```
-├── report/            # LaTeX source for the final report (synced with Overleaf)
-│   ├── main.tex       # Main paper file (ICML 2026 format)
-│   ├── references.bib # Bibliography
-│   └── figures/       # Figures used in the report
-├── src/               # All project code
-├── data/              # Data files (git-ignored — see instructions below)
-└── presentation/      # Slides for final presentation
-```
+├── report/                 # LaTeX source for the final report (synced with Overleaf)
+│   ├── main.tex            # Main paper file (ICML 2026 format)
+│   ├── references.bib      # Bibliography
+│   └── figures/            # Figures used in the report
+│
+├── src/                    # All project code
+│   ├── data_preprocessing.py
+│   ├── baseline_model.py
+│   ├── advanced_model.py
+│   ├── evaluation.py
+│   └── utils.py
+│
+├── data/                   # Data files (git-ignored)
+│
+└── presentation/           # Slides for final presentation
 
 ## Getting Started
 
