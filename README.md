@@ -19,7 +19,7 @@ Clinical Claim Verification and Uncertainty Reasoning from Chest X‑ray Images
 - **Dataset Source:** https://stanfordmlgroup.github.io/competitions/chexpert/ (stanfordmlgroup.github.io in Bing)
 
 ## Repository Structure
-
+```
 ├── report/                 # LaTeX source for the final report (synced with Overleaf)
 │   ├── main.tex            # Main paper file (ICML 2026 format)
 │   ├── references.bib      # Bibliography
@@ -35,7 +35,7 @@ Clinical Claim Verification and Uncertainty Reasoning from Chest X‑ray Images
 ├── data/                   # Data files (git-ignored)
 │
 └── presentation/           # Slides for final presentation
-
+```
 ## Getting Started
 
 ### 1. Set Up Overleaf (one team member)
