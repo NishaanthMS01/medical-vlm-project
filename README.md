@@ -6,8 +6,7 @@
 | Name | Role(s) |
 |------|---------|
 |   Nishaanth   |      Project Lead, Modeling, Evaluation, Report Writing   |
-|      |         |
-|      |         |
+
 
 ## Project Title
 
@@ -15,7 +14,7 @@ Clinical Claim Verification and Uncertainty Reasoning from Chest X‑ray Images
 
 ## Quick Links
 
-- **Overleaf Project:** *(paste link here after setup)*
+- **Overleaf Project:** (https://www.overleaf.com/project/69c01d795803f04b662210cb)
 - **Dataset Source:** https://stanfordmlgroup.github.io/competitions/chexpert/ (stanfordmlgroup.github.io in Bing)
 
 ## Repository Structure
