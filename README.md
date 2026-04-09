@@ -18,23 +18,49 @@ Clinical Claim Verification and Uncertainty Reasoning from Chest X‑ray Images
 - **Dataset Source:** https://stanfordmlgroup.github.io/competitions/chexpert/ (stanfordmlgroup.github.io in Bing)
 
 ## Repository Structure
-```
-├── report/                 # LaTeX source for the final report (synced with Overleaf)
-│   ├── main.tex            # Main paper file (ICML 2026 format)
-│   ├── references.bib      # Bibliography
-│   └── figures/            # Figures used in the report
+final-project-nishaanth/
 │
-├── src/                    # All project code
-│   ├── data_preprocessing.py
-│   ├── baseline_model.py
-│   ├── advanced_model.py
-│   ├── evaluation.py
-│   └── utils.py
+├── src/                          # All project source code
+│   ├── dataset.py                # Data loading, augmentation, DataLoader factory
+│   ├── baseline.py               # Sklearn pipeline (ResNet50 + TF-IDF + Logistic Regression)
+│   ├── model.py                  # VLM architecture (ResNet50 + BioBERT + Cross-Attention)
+│   ├── train.py                  # 2-stage training loop with early stopping
+│   ├── evaluate.py               # Metrics (Accuracy, F1, AUROC, ECE) + visualizations
+│   └── eda.py                    # Exploratory data analysis figures
 │
-├── data/                   # Data files (git-ignored)
+├── report/                       # LaTeX source (synced with Overleaf)
+│   ├── main.tex                  # Main paper (ICML 2026 format)
+│   ├── references.bib            # Bibliography
+│   └── figures/                  # Figures used in the report
+│       ├── fig1_label_distribution.png
+│       └── fig2_missingness.png
 │
-└── presentation/           # Slides for final presentation
-```
+├── outputs/                      # Generated results
+│   ├── baseline/
+│   │   └── confusion_matrix.png
+│   ├── advanced/
+│   │   ├── confusion_matrix.png
+│   │   ├── training_history.png
+│   │   └── metrics.json
+│   └── eda/
+│       ├── fig1_label_distribution.png
+│       ├── fig2_missingness.png
+│       ├── fig3_demographics.png
+│       ├── fig4_sample_images.png
+│       ├── fig5_cooccurrence.png
+│       └── table1_stats.csv
+│
+├── data/                         # Data files (git-ignored)
+│   └── chexpert/
+│       ├── claims_all.csv        # Generated triples (image, claim, label)
+│       └── CheXpert-v1.0-small/  # Raw images — download separately
+│
+├── presentation/                 # Final presentation slides
+│
+├── main.py                       # Runs full advanced VLM pipeline end-to-end
+├── generate_triples.py           # Builds claims_all.csv from CheXpert labels
+├── README.md                     # Setup, data, and run instructions
+└── .gitignore                    # Excludes data, weights, cache files
 ## Getting Started
 
 ### 1. Set Up Overleaf (one team member)
