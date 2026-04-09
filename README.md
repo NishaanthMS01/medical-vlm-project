@@ -18,6 +18,7 @@ Clinical Claim Verification and Uncertainty Reasoning from Chest X‑ray Images
 - **Dataset Source:** https://stanfordmlgroup.github.io/competitions/chexpert/ (stanfordmlgroup.github.io in Bing)
 
 ## Repository Structure
+```
 final-project-nishaanth/
 │
 ├── src/                          # All project source code
@@ -61,6 +62,7 @@ final-project-nishaanth/
 ├── generate_triples.py           # Builds claims_all.csv from CheXpert labels
 ├── README.md                     # Setup, data, and run instructions
 └── .gitignore                    # Excludes data, weights, cache files
+```
 ## Getting Started
 
 ### 1. Set Up Overleaf (one team member)
