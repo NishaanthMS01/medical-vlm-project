@@ -102,12 +102,13 @@ Data files are git-ignored by default to keep the repo lightweight. Options for 
 Organize your code however makes sense for your project. A reasonable starting point:
 
 ```
-src/
-├── data_preprocessing.py    # or a notebook
-├── baseline_model.py
-├── advanced_model.py
-├── evaluation.py
-└── utils.py
+src/                          # All project source code
+├── dataset.py                # Data loading, augmentation, DataLoader factory
+├── baseline.py               # Sklearn pipeline (ResNet50 + TF-IDF + Logistic Regression)
+├── model.py                  # VLM architecture (ResNet50 + BioBERT + Cross-Attention)
+├── train.py                  # 2-stage training loop with early stopping
+├── evaluate.py               # Metrics (Accuracy, F1, AUROC, ECE) + visualizations
+└── eda.py
 ```
 
 Use a `requirements.txt` or `pyproject.toml` to track dependencies so your work is reproducible.
