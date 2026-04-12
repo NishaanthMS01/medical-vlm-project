@@ -10,6 +10,7 @@
 | Nishaanth Madathukulam Senthilkumar | Project Lead, Modeling, Evaluation, Report Writing |
 
 **Overleaf Report:** https://www.overleaf.com/project/69c01d795803f04b662210cb
+
 **Dataset:** https://stanfordmlgroup.github.io/competitions/chexpert
 
 ---
@@ -146,14 +147,15 @@ python main.py
 
 ## Submission Tags
 
-| Tag | Deliverable | Due |
-|-----|-------------|-----|
-| `v1-group-proposal` | Group Formation + Proposal | 3/17 |
-| `v2-lit-review` | Literature Review | 3/29 |
-| `v3-data-methods` | Data & Methodology | 4/5 |
-| `v4-baseline` | Baseline Results | 4/12 |
-| `v5-presentation` | Final Presentation | 4/19 |
-| `v6-final` | Final Report | 4/22 |
+| Deliverable | Due Date | Tag Name | Canvas Link |
+|------------|----------|----------|-------------|
+| Group Formation + Updated Proposal | 3/17 | `v1-group-proposal` | [Submit](https://northeastern.instructure.com/courses/246158/assignments/3109556) |
+| Update 1: Literature Review | 3/29 | `v2-lit-review` | [Submit](https://northeastern.instructure.com/courses/246158/assignments/3109560) |
+| Update 2: Data & Formal Definitions | 4/5 | `v3-data-methods` | [Submit](https://northeastern.instructure.com/courses/246158/assignments/3109561) |
+| Update 3: Baseline Results | 4/12 | `v4-baseline` | [Submit](https://northeastern.instructure.com/courses/246158/assignments/3109562) |
+| Final Presentation (recorded) | 4/19 | `v5-presentation` | [Submit](https://northeastern.instructure.com/courses/246158/assignments/3109564) |
+| Final Presentation (live) | 4/22 | `v5-presentation` | [Submit](https://northeastern.instructure.com/courses/246158/assignments/3109566) |
+| Final Written Report | 4/22 | `v6-final` | [Submit](https://northeastern.instructure.com/courses/246158/assignments/3109565) |
 
 ---
 
