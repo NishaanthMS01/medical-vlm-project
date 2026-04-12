@@ -93,5 +93,5 @@ if __name__ == "__main__":
     save_metrics(metrics, CONFIG["output_dir"])
 
     print("\n" + "=" * 55)
-    print("   ✅ All done! Results saved to outputs/advanced/")
+    print("All done! Results saved to outputs/advanced/")
     print("=" * 55)

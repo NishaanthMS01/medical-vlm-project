@@ -24,12 +24,12 @@ FINDINGS = [
 ]
 
 plt.rcParams.update({
-    "font.size"       : 14,
-    "axes.titlesize"  : 16,
-    "axes.labelsize"  : 14,
-    "xtick.labelsize" : 13,
+    "font.size"       : 13,
+    "axes.titlesize"  : 14,
+    "axes.labelsize"  : 13,
+    "xtick.labelsize" : 12,
     "ytick.labelsize" : 13,
-    "legend.fontsize" : 13,
+    "legend.fontsize" : 11,
 })
 
 print("Loading data...")
@@ -38,19 +38,19 @@ claims_df = pd.read_csv(CLAIMS_CSV)
 
 # ─── Fig 1: Label Distribution in claims_all.csv ──────────
 print("[1/6] Label distribution...")
-fig, axes = plt.subplots(2, 1, figsize=(6, 10))
-fig.subplots_adjust(hspace=0.4)
+fig, axes = plt.subplots(2, 1, figsize=(7, 12))
+fig.subplots_adjust(hspace=0.5)
 
 label_counts = claims_df["label"].value_counts()
 colors = ["#4C72B0", "#DD8452", "#55A868"]
-axes[0].bar(label_counts.index, label_counts.values, color=colors, edgecolor="white", width=0.5)
-axes[0].set_title("Label Distribution (All Triples)", fontsize=13)
+axes[0].bar(label_counts.index, label_counts.values, color=colors,
+            edgecolor="white", width=0.5)
+axes[0].set_title("Label Distribution (All Triples)", fontsize=14)
 axes[0].set_ylabel("Count")
 for i, (k, v) in enumerate(label_counts.items()):
     axes[0].text(i, v + 3000, f"{v:,}\n({v/len(claims_df)*100:.1f}%)",
-                 ha="center", fontsize=9)
+                 ha="center", fontsize=10)
 
-# Per-finding label distribution
 finding_labels = []
 for finding in FINDINGS:
     col = raw_df[finding]
@@ -64,13 +64,14 @@ for finding in FINDINGS:
 fl_df = pd.DataFrame(finding_labels).set_index("Finding")
 fl_df[["Supported", "Refuted", "Uncertain"]].plot(
     kind="barh", ax=axes[1], color=colors,
-    edgecolor="white", width=0.7
+    edgecolor="white", width=0.75
 )
-axes[1].set_title("Per-Finding Label Counts (Raw)", fontsize=13)
+axes[1].set_title("Per-Finding Label Counts (Raw)", fontsize=14)
 axes[1].set_xlabel("Count")
-axes[1].legend(loc="lower right", fontsize=8)
-plt.tight_layout()
-plt.savefig(os.path.join(OUTPUT_DIR, "fig1_label_distribution.png"), dpi=200)
+axes[1].tick_params(axis='y', labelsize=12)
+axes[1].legend(loc="lower right", fontsize=10)
+plt.tight_layout(pad=2.0)
+plt.savefig(os.path.join(OUTPUT_DIR, "fig1_label_distribution.png"), dpi=200, bbox_inches="tight")
 plt.close()
 print("fig1_label_distribution.png")
 
@@ -83,17 +84,20 @@ miss_matrix = raw_df[FINDINGS].apply(
 )
 miss_pct = miss_matrix.apply(lambda col: col.value_counts(normalize=True) * 100).T.fillna(0)
 
-fig, ax = plt.subplots(figsize=(6, 10))
+fig, ax = plt.subplots(figsize=(7, 8))
 miss_pct[["Supported", "Refuted", "Uncertain", "Missing"]].plot(
     kind="barh", stacked=True, ax=ax,
     color=["#55A868", "#4C72B0", "#DD8452", "#C0C0C0"],
-    edgecolor="white", width=0.7
+    edgecolor="white", width=0.75
 )
-ax.set_title("Label Composition per Finding (%)", fontsize=13)
-ax.set_xlabel("Percentage (%)")
-ax.legend(loc="lower right", fontsize=9)
-plt.tight_layout()
-plt.savefig(os.path.join(OUTPUT_DIR, "fig2_missingness.png"), dpi=200)
+ax.set_title("Label Composition per Finding (%)", fontsize=14)
+ax.set_xlabel("Percentage (%)", fontsize=13)
+ax.tick_params(axis='y', labelsize=12)
+ax.tick_params(axis='x', labelsize=11)
+ax.legend(loc="lower right", fontsize=10,
+          bbox_to_anchor=(1.0, 0.0))
+plt.tight_layout(pad=2.0)
+plt.savefig(os.path.join(OUTPUT_DIR, "fig2_missingness.png"), dpi=200, bbox_inches="tight")
 plt.close()
 print("fig2_missingness.png")
 

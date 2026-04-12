@@ -106,7 +106,7 @@ for _, row in df.iterrows():
 out_df = pd.DataFrame(triples)
 out_df.to_csv(OUTPUT_PATH, index=False)
 
-print(f"\n✅ Done! Total triples: {len(out_df)}")
+print(f"\nDone! Total triples: {len(out_df)}")
 print("\nLabel distribution:")
 print(out_df["label"].value_counts())
 print(f"\nUnique claims: {out_df['claim'].nunique()}")
