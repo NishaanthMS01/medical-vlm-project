@@ -1,119 +1,165 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/4CHMIixr)
-# CS6140 Final Project
 
-**Team Members:** *(fill in after group formation)*
+# Clinical Claim Verification and Uncertainty Reasoning from Chest X-ray Images
 
-| Name | Role(s) |
-|------|---------|
-|   Nishaanth   |      Project Lead, Modeling, Evaluation, Report Writing   |
+**CS6140 Machine Learning — Final Project**
+**Khoury College of Computer Sciences, Northeastern University**
 
+| Name | Role |
+|------|------|
+| Nishaanth Madathukulam Senthilkumar | Project Lead, Modeling, Evaluation, Report Writing |
 
-## Project Title
+**Overleaf Report:** https://www.overleaf.com/project/69c01d795803f04b662210cb
+**Dataset:** https://stanfordmlgroup.github.io/competitions/chexpert
 
-Clinical Claim Verification and Uncertainty Reasoning from Chest X‑ray Images
+---
 
-## Quick Links
+## Overview
 
-- **Overleaf Project:** (https://www.overleaf.com/project/69c01d795803f04b662210cb)
-- **Dataset Source:** https://stanfordmlgroup.github.io/competitions/chexpert/ (stanfordmlgroup.github.io in Bing)
+Given a chest X-ray image and a clinical statement (e.g., *"Pleural effusion is present."*),
+this project trains a model to predict whether the claim is **Supported**, **Refuted**, or **Uncertain**.
+We construct 849,822 (image, claim, label) triples from the CheXpert dataset and evaluate
+two models: a scikit-learn baseline and a deep Vision-Language Model (VLM).
+
+---
 
 ## Repository Structure
+
 ```
-├── report/                 # LaTeX source for the final report (synced with Overleaf)
-│   ├── main.tex            # Main paper file (ICML 2026 format)
-│   ├── references.bib      # Bibliography
-│   └── figures/            # Figures used in the report
+final-project-nishaanth/
 │
-├── src/                    # All project code
-│   ├── data_preprocessing.py
-│   ├── baseline_model.py
-│   ├── advanced_model.py
-│   ├── evaluation.py
-│   └── utils.py
+├── src/
+│   ├── dataset.py           # Data loading, augmentation, DataLoader factory
+│   ├── baseline.py          # ResNet50 + TF-IDF + Logistic Regression
+│   ├── model.py             # VLM: ResNet50 + BioBERT + Cross-Attention fusion
+│   ├── train.py             # 2-stage training loop with early stopping
+│   ├── evaluate.py          # Accuracy, Macro-F1, AUROC, ECE + plots
+│   └── eda.py               # Exploratory data analysis figures
 │
-├── data/                   # Data files (git-ignored)
+├── report/
+│   ├── main.tex             # ICML 2026 format paper
+│   ├── references.bib       # Bibliography
+│   └── figures/             # Figures used in report
 │
-└── presentation/           # Slides for final presentation
-```
-## Getting Started
-
-### 1. Set Up Overleaf (one team member)
-
-One team member should connect this repo to Overleaf for collaborative writing:
-
-1. Go to [Overleaf](https://www.overleaf.com) and log in with your `@northeastern.edu` email (this gives you free Professional features via NEU's institutional license)
-2. Click **New Project → Import from GitHub**
-3. Select this repository from the list
-4. Share the Overleaf project with your teammates using the **Share** button
-
-**Important:** Before importing, download the [ICML 2026 style files](https://media.icml.cc/Conferences/ICML2026/Styles/icml2026.zip), extract the contents, and commit `icml2026.sty` and `fancyhdr.sty` into the `report/` directory. Then push to GitHub before importing into Overleaf.
-
-### 2. Overleaf ↔ GitHub Sync
-
-Sync is **not automatic**. To sync:
-
-- **Overleaf → GitHub:** In Overleaf, go to the left sidebar → **Integrations** → **GitHub** → **Push Overleaf changes to GitHub**
-- **GitHub → Overleaf:** Same menu → **Pull GitHub changes to Overleaf**
-
-**Recommended workflow to avoid merge conflicts:**
-- Edit the **report** in Overleaf
-- Edit **code** via Git (push to GitHub)
-- Sync Overleaf → GitHub before teammates pull code changes
-- Pull GitHub → Overleaf if repo structure changes (e.g., new figures committed via Git)
-
-### 3. Data Files
-
-Data files are git-ignored by default to keep the repo lightweight. Options for sharing data with your team:
-
-- **Small datasets (<10 MB):** Remove the relevant line from `.gitignore` and commit directly
-- **Larger datasets:** Store in Google Drive or use a download script in `src/` that fetches the data. Document the source and any preprocessing steps in your report.
-- **Public datasets:** Include a download script or instructions in this README
-
-### 4. Code
-
-Organize your code however makes sense for your project. A reasonable starting point:
-
-```
-src/
-├── data_preprocessing.py    # or a notebook
-├── baseline_model.py
-├── advanced_model.py
-├── evaluation.py
-└── utils.py
+├── outputs/
+│   ├── baseline/
+│   │   └── confusion_matrix.png
+│   ├── advanced/
+│   │   ├── confusion_matrix.png
+│   │   ├── training_history.png
+│   │   └── metrics.json
+│   └── eda/
+│       ├── fig1_label_distribution.png
+│       ├── fig2_missingness.png
+│       ├── fig3_demographics.png
+│       ├── fig4_sample_images.png
+│       ├── fig5_cooccurrence.png
+│       └── table1_stats.csv
+│
+├── data/                    # Git-ignored — see Data Setup
+├── presentation/            # Final presentation slides
+├── main.py                  # Runs full advanced VLM pipeline
+├── generate_triples.py      # Builds claims_all.csv from CheXpert labels
+├── requirements.txt         # Python dependencies
+├── README.md
+└── .gitignore
 ```
 
-Use a `requirements.txt` or `pyproject.toml` to track dependencies so your work is reproducible.
+---
 
-## Submissions
-
-Each submission is marked with a **Git tag**. To tag a submission:
+## Environment Setup
 
 ```bash
-git tag v1-group-proposal
-git push origin v1-group-proposal
-```
-
-Then submit the tag name and a compiled PDF of the report (if applicable) on Canvas.
-
-| Deliverable | Due Date | Tag Name | Canvas Link |
-|------------|----------|----------|-------------|
-| Group Formation + Updated Proposal | 3/17 | `v1-group-proposal` | [Submit](https://northeastern.instructure.com/courses/246158/assignments/3109556) |
-| Update 1: Literature Review | 3/29 | `v2-lit-review` | [Submit](https://northeastern.instructure.com/courses/246158/assignments/3109560) |
-| Update 2: Data & Formal Definitions | 4/5 | `v3-data-methods` | [Submit](https://northeastern.instructure.com/courses/246158/assignments/3109561) |
-| Update 3: Baseline Results | 4/12 | `v4-baseline` | [Submit](https://northeastern.instructure.com/courses/246158/assignments/3109562) |
-| Final Presentation (recorded) | 4/19 | `v5-presentation` | [Submit](https://northeastern.instructure.com/courses/246158/assignments/3109564) |
-| Final Presentation (live) | 4/22 | `v5-presentation` | [Submit](https://northeastern.instructure.com/courses/246158/assignments/3109566) |
-| Final Written Report | 4/22 | `v6-final` | [Submit](https://northeastern.instructure.com/courses/246158/assignments/3109565) |
-
-## How to Reproduce Our Results
-
-*(Fill this in before final submission. Include steps to set up the environment, download data, and run the code.)*
-
-```bash
-# Example
+conda create -n pyass python=3.10
+conda activate pyass
 pip install -r requirements.txt
-python src/data_preprocessing.py
-python src/baseline_model.py
-python src/advanced_model.py
-python src/evaluation.py
 ```
+
+**`requirements.txt`:**
+```
+torch
+torchvision
+transformers
+pandas
+scikit-learn
+tqdm
+matplotlib
+seaborn
+joblib
+Pillow
+numpy
+```
+
+---
+
+## Data Setup
+
+1. Download **CheXpert (small)** from:
+   https://stanfordmlgroup.github.io/competitions/chexpert
+2. Place at: `data/chexpert/CheXpert-v1.0-small/`
+3. Generate triples:
+```bash
+python generate_triples.py
+```
+This produces `data/chexpert/claims_all.csv` — 849,822 triples across 14 findings.
+
+---
+
+## How to Reproduce Results
+
+### Step 1 — EDA
+```bash
+python src/eda.py
+# Outputs saved to outputs/eda/
+```
+
+### Step 2 — Baseline
+```bash
+python src/baseline.py
+# Outputs saved to outputs/baseline/
+```
+
+### Step 3 — Advanced VLM
+```bash
+python main.py
+# Outputs saved to outputs/advanced/
+```
+
+---
+
+## Results
+
+| Model | Accuracy | Macro-F1 | AUROC | ECE |
+|-------|----------|----------|-------|-----|
+| Baseline (Logistic Regression) | 0.651 | 0.651 | — | — |
+| Advanced VLM | 0.721 | 0.720 | 0.869 | 0.028 |
+
+### Baseline Per-Class Results
+
+| Class | Precision | Recall | F1 |
+|-------|-----------|--------|----|
+| Refuted | 0.67 | 0.68 | 0.68 |
+| Supported | 0.66 | 0.63 | 0.64 |
+| Uncertain | 0.62 | 0.64 | 0.63 |
+
+---
+
+## Submission Tags
+
+| Tag | Deliverable | Due |
+|-----|-------------|-----|
+| `v1-group-proposal` | Group Formation + Proposal | 3/17 |
+| `v2-lit-review` | Literature Review | 3/29 |
+| `v3-data-methods` | Data & Methodology | 4/5 |
+| `v4-baseline` | Baseline Results | 4/12 |
+| `v5-presentation` | Final Presentation | 4/19 |
+| `v6-final` | Final Report | 4/22 |
+
+---
+
+## Notes
+
+Files excluded from git via `.gitignore`:
+- `data/chexpert/CheXpert-v1.0-small/` — too large, download separately
+- `outputs/advanced/best_model.pt` — regenerate via `main.py`
+- `__pycache__/`, `*.pyc`, `*.Zone.Identifier`

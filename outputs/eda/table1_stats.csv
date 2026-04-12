@@ -1,0 +1,13 @@
+Statistic,Value
+Total patients,64540
+Total studies,187641
+Total images,223414
+Total triples,849822
+Unique findings,14
+Unique claims,42
+Supported triples,515589
+Refuted triples,194275
+Uncertain triples,139958
+Frontal views,191027
+Lateral views,32387
+Mean patient age,60.4 ± 17.8

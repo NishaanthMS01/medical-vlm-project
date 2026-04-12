@@ -1,0 +1,31 @@
+# ─── Data (too large for GitHub) ─────────────────────────
+data/chexpert/CheXpert-v1.0-small/
+!data/.gitkeep
+
+# ─── Model Weights ────────────────────────────────────────
+outputs/advanced/best_model.pt
+outputs/baseline/*.pkl
+
+# ─── Python ───────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.egg-info/
+
+# ─── Windows Metadata ─────────────────────────────────────
+*.Zone.Identifier
+Thumbs.db
+
+# ─── OS ───────────────────────────────────────────────────
+.DS_Store
+
+# ─── LaTeX Build Artifacts ────────────────────────────────
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
