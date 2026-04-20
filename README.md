@@ -10,7 +10,6 @@
 | Nishaanth Madathukulam Senthilkumar | Project Lead, Modeling, Evaluation, Report Writing |
 
 **Overleaf Report:** https://www.overleaf.com/project/69c01d795803f04b662210cb
-
 **Dataset:** https://stanfordmlgroup.github.io/competitions/chexpert
 
 ---
@@ -30,17 +29,21 @@ two models: a scikit-learn baseline and a deep Vision-Language Model (VLM).
 final-project-nishaanth/
 │
 ├── src/
-│   ├── dataset.py           # Data loading, augmentation, DataLoader factory
-│   ├── baseline.py          # ResNet50 + TF-IDF + Logistic Regression
-│   ├── model.py             # VLM: ResNet50 + BioBERT + Cross-Attention fusion
-│   ├── train.py             # 2-stage training loop with early stopping
-│   ├── evaluate.py          # Accuracy, Macro-F1, AUROC, ECE + plots
-│   └── eda.py               # Exploratory data analysis figures
+│   ├── dataset.py              # Data loading, augmentation, DataLoader factory
+│   ├── baseline.py             # ResNet50 + TF-IDF + Logistic Regression
+│   ├── model.py                # VLM: ResNet50 + BioBERT + Cross-Attention fusion
+│   ├── train.py                # 2-stage training loop with early stopping
+│   ├── evaluate.py             # Accuracy, Macro-F1, AUROC, ECE + plots
+│   └── eda.py                  # Exploratory data analysis figures
 │
 ├── report/
-│   ├── main.tex             # ICML 2026 format paper
-│   ├── references.bib       # Bibliography
-│   └── figures/             # Figures used in report
+│   ├── main.tex                # ICML 2026 format paper
+│   ├── references.bib          # Bibliography
+│   └── figures/
+│       ├── fig4_sample_images.png    # Sample X-rays by label
+│       ├── fig2_missingness.png      # Label composition per finding
+│       ├── training_history.png      # Loss + F1 curves (2-stage)
+│       └── confusion_matrix.png      # Test set confusion matrix
 │
 ├── outputs/
 │   ├── baseline/
@@ -48,7 +51,8 @@ final-project-nishaanth/
 │   ├── advanced/
 │   │   ├── confusion_matrix.png
 │   │   ├── training_history.png
-│   │   └── metrics.json
+│   │   ├── metrics.json
+│   │   └── history.json
 │   └── eda/
 │       ├── fig1_label_distribution.png
 │       ├── fig2_missingness.png
@@ -57,11 +61,16 @@ final-project-nishaanth/
 │       ├── fig5_cooccurrence.png
 │       └── table1_stats.csv
 │
-├── data/                    # Git-ignored — see Data Setup
-├── presentation/            # Final presentation slides
-├── main.py                  # Runs full advanced VLM pipeline
-├── generate_triples.py      # Builds claims_all.csv from CheXpert labels
-├── requirements.txt         # Python dependencies
+├── data/                       # Git-ignored — see Data Setup
+│   └── chexpert/
+│       └── CheXpert-v1.0-small/    # Raw images — download separately
+│
+├── presentation/               # Final presentation slides
+│
+├── main.py                     # Runs full advanced VLM pipeline end-to-end
+├── generate_triples.py         # Builds (image, claim, label) triples
+├── plot_history.py             # Regenerates training history figure
+├── requirements.txt            # Python dependencies
 ├── README.md
 └── .gitignore
 ```
@@ -126,6 +135,12 @@ python main.py
 # Outputs saved to outputs/advanced/
 ```
 
+### Step 4 — Regenerate Figures
+```bash
+python plot_history.py
+# Regenerates training_history.png with stage annotations
+```
+
 ---
 
 ## Results
@@ -133,7 +148,7 @@ python main.py
 | Model | Accuracy | Macro-F1 | AUROC | ECE |
 |-------|----------|----------|-------|-----|
 | Baseline (Logistic Regression) | 0.651 | 0.651 | — | — |
-| Advanced VLM | 0.721 | 0.720 | 0.869 | 0.028 |
+| Advanced VLM | 0.771 | 0.722 | 0.891 | 0.049 |
 
 ### Baseline Per-Class Results
 
@@ -142,6 +157,14 @@ python main.py
 | Refuted | 0.67 | 0.68 | 0.68 |
 | Supported | 0.66 | 0.63 | 0.64 |
 | Uncertain | 0.62 | 0.64 | 0.63 |
+
+### Advanced VLM Per-Class Results
+
+| Class | Precision | Recall | F1 | Support |
+|-------|-----------|--------|----|---------|
+| Refuted | 0.73 | 0.77 | 0.75 | 29,142 |
+| Supported | 0.87 | 0.81 | 0.84 | 77,339 |
+| Uncertain | 0.53 | 0.63 | 0.58 | 20,993 |
 
 ---
 
@@ -163,5 +186,6 @@ python main.py
 
 Files excluded from git via `.gitignore`:
 - `data/chexpert/CheXpert-v1.0-small/` — too large, download separately
+- `data/chexpert/claims_all.csv` — regenerate via `generate_triples.py`
 - `outputs/advanced/best_model.pt` — regenerate via `main.py`
 - `__pycache__/`, `*.pyc`, `*.Zone.Identifier`
